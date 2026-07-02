@@ -25,10 +25,10 @@ Requirements: Python 3.11+, Node 20+.
 ```bash
 make install        # pip + npm dependencies
 cp .env.example .env   # add ANTHROPIC_API_KEY and OPENAI_API_KEY for live mode
-make dev            # backend :8000 + frontend :5173
+make dev            # backend :8000 + frontend :5175
 ```
 
-Open http://localhost:5173. Without API keys the app still fully works in
+Open http://127.0.0.1:5175. Without API keys the app still fully works in
 **demo mode** (Ctrl+Shift+D): prepared examples and the scripted call run
 offline. See `DEMO.md` for the stage runbook.
 
