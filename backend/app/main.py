@@ -21,5 +21,11 @@ app.include_router(check.router)
 app.include_router(call.router)
 app.include_router(family.router)
 
-config.DEMO_AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+try:
+    # Read-only on serverless (Vercel) outside /tmp; the dir is already
+    # bundled with the deployment there, so this is a local-dev convenience
+    # only — must never take the whole app down if it fails.
+    config.DEMO_AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+except OSError:
+    pass
 app.mount("/demo-audio", StaticFiles(directory=config.DEMO_AUDIO_DIR), name="demo-audio")
