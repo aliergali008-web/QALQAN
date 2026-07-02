@@ -64,6 +64,77 @@ def _extract_tool_input(response, tool_name: str) -> dict:
     raise ProviderError("model returned no tool_use block")
 
 
+_AGENT_TOOL = {
+    "name": "agent_turn",
+    "description": "Produce your next spoken line and the current whole-conversation fraud assessment.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "reply": {"type": "string", "description": "Next spoken line, 1-2 sentences, caller's language"},
+            "verdict": {"type": "string", "enum": ["scam", "suspicious", "safe"]},
+            "confidence": {"type": "integer", "minimum": 0, "maximum": 100},
+            "scam_type": {
+                "type": "string",
+                "enum": [
+                    "fake_bank_security", "sim_reissue", "otp_phishing",
+                    "fake_authority", "fake_courier", "kaspi_payout",
+                    "relative_trouble", "investment_pyramid", "other_scam", "none",
+                ],
+            },
+            "end_call": {"type": "boolean"},
+            "dangerous_phrases": {"type": "array", "items": {"type": "string"}},
+            "explanation_kk": {"type": "string"},
+            "explanation_ru": {"type": "string"},
+            "advice_kk": {"type": "string"},
+            "advice_ru": {"type": "string"},
+        },
+        "required": [
+            "reply", "verdict", "confidence", "scam_type", "end_call",
+            "dangerous_phrases", "explanation_kk", "explanation_ru",
+            "advice_kk", "advice_ru",
+        ],
+    },
+}
+
+
+def agent_turn(conversation: list[dict]) -> dict:
+    """One answering-agent turn. `conversation` alternates
+    {"speaker": "caller"|"agent", "text": ...}; last entry is the caller.
+    Returns the validated agent_turn tool input as a dict."""
+    client = _client()
+    system = prompt_loader.agent_system_prompt()
+    lines = "\n".join(
+        f"[{'CALLER' if m['speaker'] == 'caller' else 'YOU'}]: {m['text']}"
+        for m in conversation
+    )
+    turn_no = sum(1 for m in conversation if m["speaker"] == "caller")
+    messages = [{
+        "role": "user",
+        "content": (
+            f"<call_transcript_so_far>\n{lines}\n</call_transcript_so_far>\n"
+            f"This is caller turn {turn_no} of 4 maximum. Produce your agent_turn."
+        ),
+    }]
+    try:
+        response = client.messages.create(
+            model=config.MODEL,
+            max_tokens=800,
+            temperature=0.7,
+            system=system,
+            messages=messages,
+            tools=[_AGENT_TOOL],
+            tool_choice={"type": "tool", "name": "agent_turn"},
+        )
+    except Exception as exc:
+        raise ProviderError(str(exc)) from exc
+    data = _extract_tool_input(response, "agent_turn")
+    required = _AGENT_TOOL["input_schema"]["required"]
+    missing = [k for k in required if k not in data]
+    if missing:
+        raise ProviderError(f"agent_turn missing fields: {missing}")
+    return data
+
+
 def _request(client, system: str, messages: list):
     try:
         return client.messages.create(
