@@ -57,3 +57,33 @@ export interface EventsResponse {
   events: QalqanEvent[]
   latest_id: number
 }
+
+// Mirrors backend/app/schemas.py AudioCheckResponse — response of
+// POST /api/check/audio.
+export interface AudioCheckResponse {
+  transcript: string
+  language: string
+  result: ClassificationResult
+}
+
+// Mirrors backend/app/services/call_agent.py `start()` — response of
+// POST /api/call/start.
+export interface CallStartResponse {
+  session_id: string
+  greeting_ru: string
+  greeting_kk: string
+}
+
+// Mirrors backend/app/services/call_agent.py `demo_turn()`/`live_turn()` —
+// response of POST /api/call/turn. `result` is non-null only when
+// `end_call` is true (the final turn).
+export interface CallTurnResponse {
+  caller_text: string
+  caller_audio: string | null
+  agent_reply: string
+  agent_reply_kk: string
+  verdict_so_far: Verdict
+  end_call: boolean
+  turn: number
+  result: ClassificationResult | null
+}

@@ -91,6 +91,33 @@ export const STR = {
   family_stats_estimate: { kk: 'болжам', ru: 'оценка' },
   family_member_protected_label: { kk: 'қорғауда', ru: 'под защитой' },
   family_feed_empty_title: { kk: 'Әзірге қауіп жоқ', ru: 'Пока угроз нет' },
+
+  // Audio page (F2)
+  audio_pick_button: { kk: 'Аудио файлды таңдау', ru: 'Выбрать аудиофайл' },
+  audio_check_button: { kk: 'Тексеру', ru: 'Проверить' },
+  audio_loading_label: { kk: 'Тексерілуде...', ru: 'Проверяем...' },
+
+  // Call page (F3)
+  call_explainer: {
+    kk: 'Қалқан сізге күдікті қоңырауды үлгілейді. Бастау үшін батырманы басыңыз.',
+    ru: 'Қалқан смоделирует для вас подозрительный звонок. Нажмите кнопку, чтобы начать.',
+  },
+  call_start_button: { kk: 'Қоңырауды имитациялау', ru: 'Симулировать звонок' },
+  call_incoming_label: { kk: 'Кіріс қоңырау', ru: 'Входящий звонок' },
+  call_incoming_caller: { kk: 'Белгісіз нөмір', ru: 'Неизвестный номер' },
+  call_answer_button: { kk: 'Қабылдау', ru: 'Ответить' },
+  call_speaker_caller: { kk: 'Қоңырау шалушы', ru: 'Звонящий' },
+  call_speaker_agent: { kk: 'Қалқан', ru: 'Қалқан' },
+  call_status_listening: { kk: 'Тыңдалуда...', ru: 'Слушаем...' },
+  call_status_agent_replying: { kk: 'Қалқан жауап беруде...', ru: 'Қалқан отвечает...' },
+  call_ptt_label: {
+    kk: 'Сөйлеу үшін басып тұрыңыз',
+    ru: 'Удерживайте, чтобы говорить',
+  },
+  call_end_button: { kk: 'Аяқтау', ru: 'Завершить' },
+  call_chip_suspicious: { kk: 'Күдікті', ru: 'Подозрительно' },
+  call_chip_safe: { kk: 'Қауіпсіз', ru: 'Безопасно' },
+  call_ended_label: { kk: 'Қоңырау аяқталды', ru: 'Звонок завершён' },
 } as const
 
 export type StrKey = keyof typeof STR

@@ -34,7 +34,7 @@ function AppShell() {
           <LangToggle />
         </header>
 
-        <main className="flex flex-1 flex-col bg-[#F5F7FA]">
+        <main className="flex min-h-0 flex-1 flex-col bg-[#F5F7FA]">
           {tab === 'check' && <CheckPage />}
           {tab === 'audio' && <AudioPage />}
           {tab === 'call' && <CallPage />}
