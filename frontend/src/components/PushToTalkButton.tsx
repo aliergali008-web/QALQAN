@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { useT } from '../lib/i18n'
 
@@ -23,6 +23,12 @@ export default function PushToTalkButton({
 }: PushToTalkButtonProps) {
   const t = useT()
   const [pressed, setPressed] = useState(false)
+  // Idempotency guard lives in a ref, not inside the setPressed updater:
+  // calling onPressEnd() as a side effect of a state updater trips React
+  // StrictMode's double-invocation of updaters (it did — real bug found
+  // during the F5 audit) and can fire the parent's handler twice or drop
+  // the resulting state update.
+  const pressedRef = useRef(false)
 
   const handleDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (disabled) return
@@ -32,15 +38,16 @@ export default function PushToTalkButton({
       // Pointer capture is best-effort — unsupported pointer types just
       // fall back to normal event bubbling.
     }
+    pressedRef.current = true
     setPressed(true)
     onPressStart()
   }
 
   const handleUp = () => {
-    setPressed((wasPressed) => {
-      if (wasPressed) onPressEnd()
-      return false
-    })
+    if (!pressedRef.current) return
+    pressedRef.current = false
+    setPressed(false)
+    onPressEnd()
   }
 
   return (

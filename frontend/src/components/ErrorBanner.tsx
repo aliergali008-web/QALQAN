@@ -19,7 +19,11 @@ export default function ErrorBanner({ error, onDismiss }: ErrorBannerProps) {
   const message = serverMessage || t('error_generic')
 
   return (
-    <div className="flex items-start gap-3 rounded-2xl border-2 border-[#D7263D] bg-[#D7263D]/10 px-4 py-3 text-[#D7263D]">
+    // Amber, not red: red is reserved for scam-verdict alert contexts
+    // (VerdictAlert scam bg, scam feed-card accents/🚨, unseen-events badge).
+    // This banner reports system/network failures, not a scam finding, so
+    // using scam-red here would send the wrong signal to an elder user.
+    <div className="flex items-start gap-3 rounded-2xl border-2 border-[#E8A13D] bg-[#E8A13D]/10 px-4 py-3 text-[#0F2A5F]">
       <span className="mt-0.5 text-2xl" aria-hidden="true">
         ⚠️
       </span>
@@ -28,7 +32,7 @@ export default function ErrorBanner({ error, onDismiss }: ErrorBannerProps) {
         type="button"
         onClick={onDismiss}
         aria-label={t('error_close')}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-2xl leading-none font-bold text-[#D7263D] active:scale-95"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-2xl leading-none font-bold text-[#0F2A5F] active:scale-95"
       >
         ×
       </button>
