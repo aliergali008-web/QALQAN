@@ -8,6 +8,7 @@ heuristic at the end — the call flow cannot die on stage.
 """
 
 import logging
+import threading
 import uuid
 
 from ..providers.base import ProviderError, ProviderUnavailable
@@ -34,6 +35,12 @@ _FALLBACK_CLOSE_SCAM = ("Я не называю никаких кодов и н�
 _FALLBACK_CLOSE_UNCLEAR = "Владелец перезвонит вам сам. Всего доброго."
 
 _sessions: dict[str, dict] = {}
+
+# ponytail: one global lock, per-session locks if concurrent calls ever matter.
+# Guards the scripted demo path against a double-tap race: two overlapping
+# /api/call/turn requests would both read the same turn index and skip a
+# scripted turn on stage. The lock body is pure in-memory work (no network).
+_demo_turn_lock = threading.Lock()
 
 
 def start(demo: bool) -> dict:
@@ -63,20 +70,21 @@ def demo_turn(session: dict) -> dict:
     """Serve the next scripted turn; uploaded audio (if any) is ignored."""
     script = demo_cache.load_call_script()
     if not script:
-        raise RuntimeError("call_script.json is missing")
-    idx = session["turn"]
-    turns = script["turns"]
-    idx = min(idx, len(turns) - 1)  # extra taps replay the final turn safely
-    turn = turns[idx]
-    session["turn"] += 1
-    session["history"].append({"speaker": "caller", "text": turn["caller_text"]})
-    session["history"].append({"speaker": "agent", "text": turn["agent_reply_ru"]})
+        raise RuntimeError("call_script.json is missing or malformed")
+    with _demo_turn_lock:
+        idx = session["turn"]
+        turns = script["turns"]
+        idx = min(idx, len(turns) - 1)  # extra taps replay the final turn safely
+        turn = turns[idx]
+        session["turn"] += 1
+        session["history"].append({"speaker": "caller", "text": turn["caller_text"]})
+        session["history"].append({"speaker": "agent", "text": turn["agent_reply_ru"]})
 
-    result = None
-    if turn.get("end_call") and not session["ended"]:
-        result = ClassificationResult.model_validate(turn["result"])
-        result.source = "cache"
-        _finalize(session, result)
+        result = None
+        if turn.get("end_call") and not session["ended"]:
+            result = ClassificationResult.model_validate(turn["result"])
+            result.source = "cache"
+            _finalize(session, result)
 
     return {
         "caller_text": turn["caller_text"],

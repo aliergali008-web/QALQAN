@@ -19,6 +19,12 @@ EMPTY_SPEECH_RESPONSE = {
     "message_ru": "Речь не распознана. Удерживайте кнопку и повторите.",
 }
 
+DEMO_SCRIPT_MISSING_RESPONSE = {
+    "error_code": "demo_script_missing",
+    "message_kk": "Демо сценарийі табылмады (data/demo_cache/call_script.json). Файлды тексеріп, серверді қайта іске қосыңыз.",
+    "message_ru": "Демо-сценарий не найден (data/demo_cache/call_script.json). Проверьте файл и перезапустите сервер.",
+}
+
 
 @router.post("/api/call/start")
 def start_call(x_demo_mode: str | None = Header(default=None)):
@@ -37,7 +43,11 @@ async def call_turn(
 
     if session["demo"]:
         # Scripted exchange: any uploaded audio is deliberately ignored.
-        return call_agent.demo_turn(session)
+        try:
+            return call_agent.demo_turn(session)
+        except RuntimeError:
+            # Missing/corrupt call_script.json: honest bilingual error, not a 500.
+            return JSONResponse(status_code=503, content=DEMO_SCRIPT_MISSING_RESPONSE)
 
     if audio is None:
         return JSONResponse(status_code=422, content=EMPTY_SPEECH_RESPONSE)

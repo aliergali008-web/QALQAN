@@ -4,8 +4,13 @@ money_at_risk_kzt is a hardcoded per-scheme average (labelled "estimate" in the
 UI) — intentionally not an AI feature.
 """
 
+import logging
+import sqlite3
+
 from .. import db
 from ..schemas import ClassificationResult, Event, StatsResponse
+
+logger = logging.getLogger("qalqan.events")
 
 # Rough average loss per scheme in KZT, for the "money at risk" stat.
 MONEY_AT_RISK_KZT = {
@@ -33,15 +38,20 @@ def write_event(source: str, result: ClassificationResult, snippet: str,
     money = MONEY_AT_RISK_KZT.get(result.scam_type, MONEY_AT_RISK_KZT["other_scam"])
     if result.verdict == "suspicious":
         money = money // 2
-    with db.get_conn() as conn:
-        cur = conn.execute(
-            """INSERT INTO events (source, verdict, confidence, scam_type, snippet,
-                                   money_at_risk_kzt, member_id, payload_json)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-            (source, result.verdict, result.confidence, result.scam_type,
-             snippet[:120], money, member_id, result.model_dump_json()),
-        )
-        return cur.lastrowid
+    try:
+        with db.get_conn() as conn:
+            cur = conn.execute(
+                """INSERT INTO events (source, verdict, confidence, scam_type, snippet,
+                                       money_at_risk_kzt, member_id, payload_json)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                (source, result.verdict, result.confidence, result.scam_type,
+                 snippet[:120], money, member_id, result.model_dump_json()),
+            )
+            return cur.lastrowid
+    except sqlite3.Error as exc:
+        # A feed hiccup must never take the verdict down with it on stage.
+        logger.error("event write failed (%s); verdict still served", exc)
+        return None
 
 
 def list_events(after_id: int = 0, limit: int = 50) -> tuple[list[Event], int]:

@@ -6,11 +6,14 @@ F3 exchange. Both live in data/demo_cache/.
 """
 
 import json
+import logging
 import re
 import unicodedata
 from functools import lru_cache
 
 from .. import config
+
+logger = logging.getLogger("qalqan.demo_cache")
 
 _EXAMPLES_PATH = config.DEMO_CACHE_DIR / "examples.json"
 _CALL_SCRIPT_PATH = config.DEMO_CACHE_DIR / "call_script.json"
@@ -32,9 +35,19 @@ def normalize(text: str) -> str:
 
 @lru_cache(maxsize=1)
 def _examples() -> list[dict]:
+    """A hand-edited typo in examples.json must degrade (cache misses fall to
+    the heuristic; /api/health shows demo_examples: 0) — never 500 on stage."""
     if not _EXAMPLES_PATH.exists():
         return []
-    return json.loads(_EXAMPLES_PATH.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(_EXAMPLES_PATH.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        logger.error("examples.json unreadable (%s); demo cache disabled", exc)
+        return []
+    if not isinstance(data, list):
+        logger.error("examples.json is not a list; demo cache disabled")
+        return []
+    return data
 
 
 def example_count() -> int:
@@ -42,13 +55,24 @@ def example_count() -> int:
 
 
 def call_script_available() -> bool:
-    return _CALL_SCRIPT_PATH.exists()
+    return load_call_script() is not None
 
 
 def load_call_script() -> dict | None:
+    """Returns the script only if it is well-formed with at least one turn, so
+    a corrupt/empty file reads as 'unavailable' in the /api/health pre-flight
+    instead of crashing mid-call on stage."""
     if not _CALL_SCRIPT_PATH.exists():
         return None
-    return json.loads(_CALL_SCRIPT_PATH.read_text(encoding="utf-8"))
+    try:
+        script = json.loads(_CALL_SCRIPT_PATH.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        logger.error("call_script.json unreadable (%s)", exc)
+        return None
+    if not isinstance(script, dict) or not isinstance(script.get("turns"), list) or not script["turns"]:
+        logger.error("call_script.json malformed (no turns)")
+        return None
+    return script
 
 
 def match_text(text: str) -> dict | None:
