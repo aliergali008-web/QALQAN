@@ -1,10 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { useT } from '../lib/i18n'
 import type { StrKey } from '../lib/i18n'
 import { apiGet } from '../lib/api'
 import { useEvents } from '../lib/useEvents'
 import type { FamilyMember } from '../lib/types'
+import BigButton from '../components/BigButton'
+import Spinner from '../components/Spinner'
+
+// How long the "calling..." toast stays visible after the button is pressed.
+const CALL_TOAST_DURATION_MS = 2200
 
 const SCAM_TYPE_KEYS: Record<string, StrKey> = {
   fake_bank_security: 'scam_type_fake_bank_security',
@@ -34,8 +39,10 @@ function formatTime(createdAtUtc: string): string {
 export default function FamilyPage() {
   const t = useT()
   const { lang } = useApp()
-  const { events, stats } = useEvents()
+  const { events, stats, markSeen } = useEvents()
   const [members, setMembers] = useState<FamilyMember[]>([])
+  const [showCallToast, setShowCallToast] = useState(false)
+  const callToastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -51,29 +58,57 @@ export default function FamilyPage() {
     }
   }, [])
 
+  // The tab bar badge is also cleared on tab-switch (see App.tsx), but while
+  // the family tab stays open new events keep polling in and would otherwise
+  // re-arm the badge behind the user's back. Clear it here too whenever the
+  // feed changes while this page is mounted (i.e. actively being viewed).
+  useEffect(() => {
+    markSeen()
+  }, [events, markSeen])
+
+  useEffect(() => {
+    return () => {
+      if (callToastTimeoutRef.current) clearTimeout(callToastTimeoutRef.current)
+    }
+  }, [])
+
+  const handleCallGrandma = () => {
+    setShowCallToast(true)
+    if (callToastTimeoutRef.current) clearTimeout(callToastTimeoutRef.current)
+    callToastTimeoutRef.current = setTimeout(() => {
+      setShowCallToast(false)
+    }, CALL_TOAST_DURATION_MS)
+  }
+
   return (
     <div className="flex flex-1 flex-col gap-5 px-5 py-6">
       <h1 className="text-2xl font-extrabold text-[#0F2A5F]">{t('page_family_title')}</h1>
 
-      <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl bg-white p-4 shadow-sm">
-          <p className="text-sm font-semibold text-[#0F2A5F]/60">
-            {t('family_stats_blocked_label')}
-          </p>
-          <p className="mt-1 text-3xl font-extrabold text-[#0F2A5F]">
-            {stats?.attempts_blocked ?? 0}
-          </p>
+      {stats === null ? (
+        <div className="rounded-2xl bg-white p-2 shadow-sm">
+          <Spinner label={t('loading')} />
         </div>
-        <div className="rounded-2xl bg-white p-4 shadow-sm">
-          <p className="text-sm font-semibold text-[#0F2A5F]/60">
-            {t('family_stats_money_label')}
-          </p>
-          <p className="mt-1 text-2xl font-extrabold text-[#0F2A5F]">
-            {formatMoney(stats?.money_at_risk_kzt ?? 0)}
-          </p>
-          <p className="text-xs text-[#0F2A5F]/50">({t('family_stats_estimate')})</p>
+      ) : (
+        <div className="grid grid-cols-2 gap-3">
+          <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="text-sm font-semibold text-[#0F2A5F]/60">
+              {t('family_stats_blocked_label')}
+            </p>
+            <p className="mt-1 text-3xl font-extrabold text-[#0F2A5F]">
+              {stats.attempts_blocked}
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="text-sm font-semibold text-[#0F2A5F]/60">
+              {t('family_stats_money_label')}
+            </p>
+            <p className="mt-1 text-2xl font-extrabold text-[#0F2A5F]">
+              {formatMoney(stats.money_at_risk_kzt)}
+            </p>
+            <p className="text-xs text-[#0F2A5F]/50">({t('family_stats_estimate')})</p>
+          </div>
         </div>
-      </div>
+      )}
 
       {members.length > 0 && (
         <div className="flex gap-3 overflow-x-auto pb-1">
@@ -97,6 +132,27 @@ export default function FamilyPage() {
           ))}
         </div>
       )}
+
+      <div className="flex flex-col gap-2">
+        <BigButton onClick={handleCallGrandma} className="flex items-center justify-center gap-3">
+          <span
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1E8E5A] text-xl"
+            aria-hidden="true"
+          >
+            📞
+          </span>
+          <span>{t('family_call_button')}</span>
+        </BigButton>
+        {showCallToast && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="rounded-2xl bg-[#1E8E5A]/10 px-4 py-3 text-center text-base font-bold text-[#1E8E5A]"
+          >
+            {t('family_call_toast')}
+          </div>
+        )}
+      </div>
 
       <div className="flex flex-1 flex-col gap-3">
         {events.length === 0 ? (

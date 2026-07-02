@@ -91,6 +91,8 @@ export const STR = {
   family_stats_estimate: { kk: 'болжам', ru: 'оценка' },
   family_member_protected_label: { kk: 'қорғауда', ru: 'под защитой' },
   family_feed_empty_title: { kk: 'Әзірге қауіп жоқ', ru: 'Пока угроз нет' },
+  family_call_button: { kk: 'Қазір қоңырау шалу', ru: 'Позвонить Әже' },
+  family_call_toast: { kk: 'Қоңырау шалынуда...', ru: 'Звоним...' },
 
   // Audio page (F2)
   audio_pick_button: { kk: 'Аудио файлды таңдау', ru: 'Выбрать аудиофайл' },
