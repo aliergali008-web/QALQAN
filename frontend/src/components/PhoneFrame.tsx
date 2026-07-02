@@ -18,8 +18,12 @@ export default function PhoneFrame({ children }: PhoneFrameProps) {
       {/* Notch */}
       <div className="pointer-events-none absolute top-0 left-1/2 z-20 h-7 w-36 -translate-x-1/2 rounded-b-2xl bg-black" />
 
-      {/* Screen content */}
-      <div className="qalqan-frame flex h-full w-full flex-col overflow-y-auto">{children}</div>
+      {/* Screen content — position:relative so full-screen overlays (e.g.
+          VerdictAlert) can use `absolute inset-0` and cover the header and
+          tab bar as well, without escaping the phone frame bounds. */}
+      <div className="qalqan-frame relative flex h-full w-full flex-col overflow-y-auto">
+        {children}
+      </div>
     </div>
   )
 }

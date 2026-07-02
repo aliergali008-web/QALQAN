@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AppProvider } from './context/AppContext'
 import { useT } from './lib/i18n'
+import { useEvents } from './lib/useEvents'
 import PhoneFrame from './components/PhoneFrame'
 import TabBar from './components/TabBar'
 import type { TabKey } from './components/TabBar'
@@ -13,6 +14,12 @@ import FamilyPage from './pages/FamilyPage'
 function AppShell() {
   const [tab, setTab] = useState<TabKey>('check')
   const t = useT()
+  const { unseenCount, markSeen } = useEvents()
+
+  const handleTabChange = (next: TabKey) => {
+    setTab(next)
+    if (next === 'family') markSeen()
+  }
 
   return (
     <div className="flex min-h-screen w-full items-center justify-center bg-[#0F2A5F] p-4">
@@ -34,7 +41,7 @@ function AppShell() {
           {tab === 'family' && <FamilyPage />}
         </main>
 
-        <TabBar tab={tab} onChange={setTab} />
+        <TabBar tab={tab} onChange={handleTabChange} badge={unseenCount} />
       </PhoneFrame>
     </div>
   )
