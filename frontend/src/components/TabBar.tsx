@@ -44,7 +44,13 @@ export default function TabBar({ tab, onChange, badge }: TabBarProps) {
             </span>
             <span>{t(def.labelKey)}</span>
             {def.key === 'family' && badge !== undefined && badge > 0 && (
-              <span className="absolute top-1 right-4 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D7263D] px-1 text-xs font-bold text-white">
+              // aria-hidden: without it the count glues onto the tab's
+              // accessible name ("Отбасы 5"), confusing screen readers and
+              // breaking exact-name matching in tests.
+              <span
+                aria-hidden="true"
+                className="absolute top-1 right-4 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D7263D] px-1 text-xs font-bold text-white"
+              >
                 {badge}
               </span>
             )}

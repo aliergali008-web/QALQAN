@@ -74,20 +74,18 @@ test('closing the final alert returns CallPage to idle', async ({ page }) => {
 });
 
 test('the call produces a new family-feed event', async ({ page }) => {
-  // Baseline count before the action (DB accumulates events across runs, so
-  // this must be a relative check, never an absolute count).
-  await page.getByText('Отбасы').click();
-  const before = await page.getByText('Жалған банк қауіпсіздігі').count();
-  await page.getByRole('button', { name: 'Қоңырау', exact: true }).click();
-
   await startAndAnswer(page);
   await doTurn(page);
   await doTurn(page);
   await doFinalTurn(page);
   await page.getByRole('button', { name: 'Түсінікті' }).click();
 
+  // The feed shows the latest 50 events newest-first and the DB accumulates
+  // across runs, so counting label occurrences is window-dependent. Assert
+  // the NEWEST card is the event this call just produced instead.
   await page.getByText('Отбасы').click();
-  await expect
-    .poll(async () => page.getByText('Жалған банк қауіпсіздігі').count(), { timeout: 5000 })
-    .toBeGreaterThan(before);
+  await expect(page.getByTestId('feed-event').first()).toContainText(
+    'Жалған банк қауіпсіздігі',
+    { timeout: 7000 },
+  );
 });

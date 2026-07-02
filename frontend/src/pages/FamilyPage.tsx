@@ -170,6 +170,7 @@ export default function FamilyPage() {
             return (
               <div
                 key={ev.id}
+                data-testid="feed-event"
                 className="rounded-2xl bg-white p-4 shadow-sm"
                 style={{ borderLeft: `4px solid ${borderColor}` }}
               >

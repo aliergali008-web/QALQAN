@@ -16,6 +16,7 @@ export function createRecorder(): Recorder {
   let mediaRecorder: MediaRecorder | null = null
   let stream: MediaStream | null = null
   let chunks: Blob[] = []
+  let starting: Promise<void> | null = null
 
   function releaseStream(): void {
     stream?.getTracks().forEach((track) => track.stop())
@@ -24,23 +25,34 @@ export function createRecorder(): Recorder {
 
   async function start(): Promise<void> {
     chunks = []
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-      const recorder = new MediaRecorder(stream)
-      recorder.ondataavailable = (event) => {
-        if (event.data && event.data.size > 0) chunks.push(event.data)
+    const attempt = (async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+        const recorder = new MediaRecorder(stream)
+        recorder.ondataavailable = (event) => {
+          if (event.data && event.data.size > 0) chunks.push(event.data)
+        }
+        recorder.start()
+        mediaRecorder = recorder
+      } catch {
+        // Permission denied, no mic, or getUserMedia unsupported — stop() will
+        // simply resolve null and the turn is sent without audio.
+        releaseStream()
+        mediaRecorder = null
       }
-      recorder.start()
-      mediaRecorder = recorder
-    } catch {
-      // Permission denied, no mic, or getUserMedia unsupported — stop() will
-      // simply resolve null and the turn is sent without audio.
-      releaseStream()
-      mediaRecorder = null
-    }
+    })()
+    starting = attempt
+    await attempt
   }
 
-  function stop(): Promise<Blob | null> {
+  async function stop(): Promise<Blob | null> {
+    // A very fast press-release can land here while getUserMedia is still
+    // pending; wait for start() to settle or the freshly-acquired mic stream
+    // would leak and keep recording until the next press.
+    if (starting) {
+      await starting.catch(() => {})
+      starting = null
+    }
     const recorder = mediaRecorder
     if (!recorder || recorder.state === 'inactive') {
       releaseStream()

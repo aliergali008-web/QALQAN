@@ -69,19 +69,17 @@ test('unknown filename -> bilingual error banner, no alert, form stays usable', 
 test('audio scam produces a new family-feed event', async ({ page }) => {
   const main = page.getByRole('main');
 
-  // Baseline count before the action (DB accumulates events across runs, so
-  // this must be a relative check, never an absolute count).
-  await page.getByText('Отбасы').click();
-  const before = await page.getByText('SIM картаны қайта шығару').count();
-
-  await page.getByRole('button', { name: 'Аудио', exact: true }).click();
   await main.locator('input[type=file]').setInputFiles(DEMO_AUDIO_FILE);
   await main.getByRole('button', { name: 'Тексеру' }).click();
   await expect(page.getByRole('alert')).toBeVisible();
   await page.getByRole('button', { name: 'Түсінікті' }).click();
 
+  // The feed shows the latest 50 events newest-first and the DB accumulates
+  // across runs, so counting label occurrences is window-dependent. Assert
+  // the NEWEST card is the event this test just produced instead.
   await page.getByText('Отбасы').click();
-  await expect
-    .poll(async () => page.getByText('SIM картаны қайта шығару').count(), { timeout: 5000 })
-    .toBeGreaterThan(before);
+  await expect(page.getByTestId('feed-event').first()).toContainText(
+    'SIM картаны қайта шығару',
+    { timeout: 7000 },
+  );
 });
