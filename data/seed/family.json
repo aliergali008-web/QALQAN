@@ -1,0 +1,5 @@
+[
+  {"id": 1, "name_kk": "Әже", "name_ru": "Бабушка", "role": "protected", "avatar_emoji": "👵"},
+  {"id": 2, "name_kk": "Ата", "name_ru": "Дедушка", "role": "protected", "avatar_emoji": "👴"},
+  {"id": 3, "name_kk": "Мен", "name_ru": "Я", "role": "guardian", "avatar_emoji": "🧑"}
+]

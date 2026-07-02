@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  /* System font stack — renders Kazakh Cyrillic (Ә Ғ Қ Ң Ө Ұ Ү Һ І) natively
+     on Windows (Segoe UI), macOS/iOS (San Francisco), Android (Roboto) and
+     Linux (Noto Sans / DejaVu Sans). No web fonts, no CDN. */
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    'Noto Sans',
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #0f2a5f;
+}
+
+/* Elder-friendly base type size for everything rendered inside the phone
+   frame. Individual components may size up/down from here with Tailwind
+   utilities, but 20px is the floor for legibility. */
+.qalqan-frame {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+@keyframes shield-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+}
