@@ -13,7 +13,7 @@ import FamilyPage from './pages/FamilyPage'
 import { ShieldIcon, SparklesIcon } from './components/Icons'
 import VoiceSettingsModal from './components/VoiceSettingsModal'
 import CommandCenter from './components/CommandCenter'
-import OnboardingScreen from './components/OnboardingScreen'
+import OnboardingScreen, { PhoneStatusBar, ProgressIndicator } from './components/OnboardingScreen'
 
 function AppShell() {
   const [tab, setTab] = useState<TabKey>('check')
@@ -34,36 +34,40 @@ function AppShell() {
   }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center overflow-hidden p-4">
+    <div className="qalqan-app-stage flex min-h-screen w-full items-center justify-center overflow-hidden p-4">
       <PhoneFrame>
         {showOnboarding ? (
           <OnboardingScreen onContinue={handleOnboardingContinue} />
         ) : (
           <>
-            <header className="relative z-20 flex shrink-0 items-center justify-between px-5 pt-9 pb-3 text-white">
-              <div className="flex items-center gap-3">
+            <div className="scan-top-chrome">
+              <PhoneStatusBar />
+              <ProgressIndicator />
+            </div>
+            <header className="scan-app-header">
+              <div className="scan-brand-lockup">
                 <button
                   type="button"
                   onClick={() => setShowVoiceSettings(true)}
-                  className="glass-panel flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition hover:scale-105 hover:text-white active:scale-95"
+                  className="scan-brand-mark"
                   aria-label="Open Voice Settings"
                 >
                   <ShieldIcon className="h-5 w-5" />
                 </button>
-                <div className="leading-none">
-                  <span className="block text-[19px] font-extrabold tracking-tight text-shadow-soft">
+                <div className="scan-brand-copy">
+                  <span>
                     {t('app_name')}
                   </span>
-                  <span className="mt-0.5 block text-[9px] font-bold tracking-[0.22em] text-white/45 uppercase">
+                  <small>
                     Protection
-                  </span>
+                  </small>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="scan-header-actions">
                 <button
                   type="button"
                   onClick={() => setShowCommandCenter(true)}
-                  className="glass-panel flex h-10 items-center gap-1.5 rounded-full px-3 text-[11px] font-extrabold text-white/86 uppercase transition hover:scale-105 hover:text-white active:scale-95"
+                  className="scan-pro-button"
                   aria-label="Open Command Center"
                 >
                   <SparklesIcon className="h-4 w-4" />

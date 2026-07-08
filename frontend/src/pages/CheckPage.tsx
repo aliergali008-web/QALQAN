@@ -41,12 +41,12 @@ export default function CheckPage() {
   }
 
   return (
-    <div className="relative flex flex-1 flex-col px-5 pt-5 pb-4">
-      <div className="text-center">
-        <h1 className="text-[28px] font-extrabold tracking-tight text-white text-shadow-soft">
+    <div className="scan-screen relative flex flex-1 flex-col px-5 pt-5 pb-4">
+      <div className="scan-hero-copy text-center">
+        <h1 className="scan-hero-title">
           {t('page_check_title')}
         </h1>
-        <p className="mt-2 px-4 text-sm font-medium leading-relaxed text-white/58 text-shadow-soft">
+        <p className="scan-hero-subtitle">
           {t('app_tagline')}
         </p>
       </div>
@@ -57,19 +57,19 @@ export default function CheckPage() {
         </div>
       )}
 
-      <div className="glass-panel relative mt-5 rounded-[32px] p-5">
-        <span className="absolute top-5 right-5 h-2 w-2 rounded-full bg-blue-300/70 shadow-[0_0_14px_rgba(147,197,253,0.9)]" />
-        <div className="glass-panel-soft relative flex min-h-[214px] flex-col rounded-3xl p-5">
+      <div className="scan-input-shell">
+        <span className="scan-input-led" />
+        <div className="scan-input-card">
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder={t('check_textarea_placeholder')}
-            className="hide-scrollbar min-h-[152px] w-full flex-1 resize-none border-none bg-transparent p-0 pr-2 text-base font-semibold leading-relaxed text-white placeholder:text-white/34 outline-none focus:ring-0"
+            className="scan-textarea hide-scrollbar"
           />
           <button
             type="button"
             onClick={handlePaste}
-            className="liquid-button absolute right-4 bottom-4 flex min-h-10 items-center gap-2 rounded-xl px-3 text-xs font-bold active:scale-95"
+            className="scan-paste-button"
           >
             <PasteIcon className="h-4 w-4" />
             {t('check_paste_button')}
@@ -81,9 +81,9 @@ export default function CheckPage() {
         <BigButton
           onClick={handleCheck}
           disabled={loading || text.trim().length === 0}
-          className="flex items-center justify-center gap-3"
+          className="scan-primary-button flex items-center justify-center gap-3"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--qalqan-green)]/50 bg-[var(--qalqan-green)]/15 text-[var(--qalqan-green)]">
+          <span className="scan-button-icon">
             <CheckCircleIcon className="h-4 w-4" />
           </span>
           {t('check_submit_button')}

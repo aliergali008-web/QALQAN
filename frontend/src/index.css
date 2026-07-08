@@ -121,6 +121,450 @@ body {
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
+.qalqan-app-stage {
+  background:
+    radial-gradient(circle at 17% 12%, rgba(47, 125, 255, 0.26), transparent 28%),
+    radial-gradient(circle at 90% 86%, rgba(32, 170, 189, 0.28), transparent 30%),
+    radial-gradient(circle at 18% 92%, rgba(124, 92, 255, 0.22), transparent 28%),
+    #070711;
+}
+
+.qalqan-phone-shell {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(47, 125, 255, 0.16), transparent 30%),
+    radial-gradient(circle at 92% 58%, rgba(35, 201, 214, 0.14), transparent 31%),
+    radial-gradient(circle at 18% 92%, rgba(138, 70, 255, 0.18), transparent 30%),
+    linear-gradient(180deg, #050505 0%, #07070a 56%, #071119 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 0 58px rgba(47, 125, 255, 0.13);
+}
+
+.phone-ambient {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(72px);
+}
+
+.phone-ambient-blue {
+  top: 78px;
+  right: -110px;
+  width: 220px;
+  height: 220px;
+  background: rgba(49, 83, 255, 0.2);
+}
+
+.phone-ambient-purple {
+  bottom: 118px;
+  left: -126px;
+  width: 235px;
+  height: 235px;
+  background: rgba(133, 70, 255, 0.2);
+}
+
+.phone-ambient-teal {
+  right: -120px;
+  bottom: -34px;
+  width: 260px;
+  height: 260px;
+  background: rgba(36, 194, 204, 0.18);
+}
+
+.scan-top-chrome {
+  position: relative;
+  z-index: 22;
+  padding: 18px 26px 0;
+}
+
+.scan-top-chrome .premium-progress {
+  margin-top: 10px;
+  width: 78px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.scan-app-header {
+  position: relative;
+  z-index: 22;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 22px 10px;
+  color: white;
+}
+
+.scan-brand-lockup,
+.scan-header-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.scan-brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.88);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06)),
+    rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 22px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.scan-brand-mark:hover,
+.scan-pro-button:hover,
+.scan-lang-toggle button:hover,
+.scan-paste-button:hover,
+.qalqan-tab-button:hover {
+  transform: translateY(-1px);
+}
+
+.scan-brand-mark:active,
+.scan-pro-button:active,
+.scan-lang-toggle button:active,
+.scan-paste-button:active,
+.qalqan-tab-button:active {
+  transform: scale(0.96);
+}
+
+.scan-brand-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.scan-brand-copy span {
+  max-width: 116px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 980;
+  line-height: 1;
+  text-overflow: ellipsis;
+  text-shadow: 0 8px 20px rgba(0, 0, 0, 0.44);
+  white-space: nowrap;
+}
+
+.scan-brand-copy small {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.scan-pro-button,
+.scan-lang-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 24px rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.scan-pro-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 13px;
+  color: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.11);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 950;
+  text-transform: uppercase;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.scan-lang-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 950;
+}
+
+.scan-lang-toggle button {
+  display: inline-flex;
+  min-width: 40px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.58);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  transition:
+    transform 160ms ease,
+    color 160ms ease,
+    background 160ms ease;
+}
+
+.scan-lang-toggle button.active {
+  color: #050505;
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(255, 255, 255, 0.12);
+}
+
+.scan-screen {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.scan-screen::before,
+.scan-screen::after {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  border-radius: 999px;
+  filter: blur(52px);
+}
+
+.scan-screen::before {
+  top: 64px;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  background: rgba(87, 80, 255, 0.13);
+  transform: translateX(-50%);
+}
+
+.scan-screen::after {
+  right: -110px;
+  bottom: 52px;
+  width: 260px;
+  height: 260px;
+  background: rgba(39, 194, 202, 0.16);
+}
+
+.scan-hero-copy {
+  padding: 8px 4px 0;
+}
+
+.scan-hero-title {
+  max-width: 315px;
+  margin: 0 auto;
+  color: #fff;
+  font-size: 31px;
+  font-weight: 980;
+  line-height: 1.12;
+  letter-spacing: 0;
+  text-wrap: balance;
+  text-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.66),
+    0 0 22px rgba(255, 255, 255, 0.08);
+}
+
+.scan-hero-subtitle {
+  max-width: 272px;
+  margin: 14px auto 0;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 14px;
+  font-weight: 760;
+  line-height: 1.42;
+}
+
+.scan-input-shell {
+  position: relative;
+  margin-top: 24px;
+  padding: 19px;
+  background:
+    radial-gradient(circle at 87% 12%, rgba(47, 125, 255, 0.16), transparent 20%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 30px;
+  box-shadow:
+    0 28px 56px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 42px rgba(47, 125, 255, 0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.scan-input-led {
+  position: absolute;
+  top: 19px;
+  right: 19px;
+  width: 8px;
+  height: 8px;
+  background: #8ebeff;
+  border-radius: 999px;
+  box-shadow: 0 0 16px rgba(142, 190, 255, 0.9);
+}
+
+.scan-input-card {
+  position: relative;
+  display: flex;
+  min-height: 214px;
+  flex-direction: column;
+  padding: 22px;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025)),
+    rgba(5, 5, 8, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -24px 50px rgba(0, 0, 0, 0.2);
+}
+
+.scan-input-card::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(110deg, rgba(255, 255, 255, 0.14), transparent 28%),
+    radial-gradient(circle at 82% 74%, rgba(47, 125, 255, 0.1), transparent 34%);
+  opacity: 0.76;
+}
+
+.scan-textarea {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 152px;
+  flex: 1;
+  padding: 0 2px 48px 0;
+  color: rgba(255, 255, 255, 0.92);
+  resize: none;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  font-weight: 760;
+  line-height: 1.55;
+}
+
+.scan-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.scan-paste-button {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  font-size: 12px;
+  font-weight: 900;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.scan-primary-button {
+  min-height: 59px !important;
+  color: #050505 !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow:
+    0 18px 40px rgba(255, 255, 255, 0.1),
+    0 12px 24px rgba(0, 0, 0, 0.3),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12) !important;
+  font-size: 16px !important;
+  font-weight: 980 !important;
+  letter-spacing: 0 !important;
+  transition:
+    transform 170ms ease,
+    box-shadow 170ms ease,
+    opacity 170ms ease !important;
+}
+
+.scan-primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 24px 48px rgba(255, 255, 255, 0.13),
+    0 16px 28px rgba(0, 0, 0, 0.34),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12) !important;
+}
+
+.scan-primary-button:disabled {
+  color: rgba(5, 5, 5, 0.7) !important;
+  opacity: 0.5;
+}
+
+.scan-button-icon {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  color: #17a887;
+  background: rgba(23, 168, 135, 0.12);
+  border: 1px solid rgba(23, 168, 135, 0.24);
+  border-radius: 999px;
+}
+
+.qalqan-tab-dock {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.055)),
+    rgba(8, 8, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 22px 44px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+}
+
+.qalqan-tab-button {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.qalqan-tab-button.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 22px rgba(0, 0, 0, 0.22);
+}
+
+.qalqan-tab-button svg {
+  opacity: 0.9;
+}
+
 .premium-onboarding {
   position: relative;
   isolation: isolate;

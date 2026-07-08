@@ -27,7 +27,7 @@ export default function TabBar({ tab, onChange, badge }: TabBarProps) {
   const t = useT()
 
   return (
-    <nav className="glass-dock sticky bottom-3 z-20 mx-5 mb-2 flex h-[76px] shrink-0 items-center justify-around gap-1 rounded-[2.25rem] px-3">
+    <nav className="qalqan-tab-dock sticky bottom-3 z-20 mx-5 mb-2 flex h-[76px] shrink-0 items-center justify-around gap-1 rounded-[2.25rem] px-3">
       {TABS.map((def) => {
         const active = def.key === tab
         const Icon = def.icon
@@ -37,10 +37,8 @@ export default function TabBar({ tab, onChange, badge }: TabBarProps) {
             type="button"
             onClick={() => onChange(def.key)}
             className={[
-              'relative flex min-h-[58px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold transition-all active:scale-[0.96]',
-              active
-                ? 'bg-white/20 text-white shadow-[inset_4px_4px_10px_rgba(0,0,0,0.12),inset_-4px_-4px_10px_rgba(255,255,255,0.1)]'
-                : 'text-white/52',
+              'qalqan-tab-button relative flex min-h-[58px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold transition-all active:scale-[0.96]',
+              active ? 'active' : '',
             ].join(' ')}
           >
             <Icon className="h-5 w-5" />
