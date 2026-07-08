@@ -23,16 +23,16 @@ export default function ErrorBanner({ error, onDismiss }: ErrorBannerProps) {
     // (VerdictAlert scam bg, scam feed-card accents/🚨, unseen-events badge).
     // This banner reports system/network failures, not a scam finding, so
     // using scam-red here would send the wrong signal to an elder user.
-    <div className="flex items-start gap-3 rounded-2xl border-2 border-[#E8A13D] bg-[#E8A13D]/10 px-4 py-3 text-[#0F2A5F]">
-      <span className="mt-0.5 text-2xl" aria-hidden="true">
-        ⚠️
+    <div className="glass-panel flex items-start gap-3 rounded-2xl border-[var(--qalqan-amber)]/35 bg-[var(--qalqan-amber)]/12 px-4 py-3 text-white">
+      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--qalqan-amber)]/18 text-sm font-extrabold text-[var(--qalqan-amber)]">
+        !
       </span>
       <p className="flex-1 text-base font-semibold">{message}</p>
       <button
         type="button"
         onClick={onDismiss}
         aria-label={t('error_close')}
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-2xl leading-none font-bold text-[#0F2A5F] active:scale-95"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-2xl leading-none font-bold text-white/70 active:scale-95"
       >
         ×
       </button>

@@ -13,8 +13,8 @@ export default function BigButton({ children, className, disabled, ...rest }: Bi
       type="button"
       disabled={disabled}
       className={[
-        'min-h-[64px] w-full rounded-2xl bg-[#0F2A5F] px-6 text-2xl font-bold text-white transition-transform active:scale-[0.98]',
-        'disabled:cursor-not-allowed disabled:bg-[#0F2A5F]/40 disabled:active:scale-100',
+        'liquid-button min-h-[64px] w-full rounded-[24px] px-6 text-lg font-extrabold tracking-tight transition-transform active:scale-[0.98]',
+        'disabled:cursor-not-allowed disabled:active:scale-100',
         className ?? '',
       ].join(' ')}
       {...rest}

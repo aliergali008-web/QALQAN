@@ -6,13 +6,13 @@ export default function LangToggle() {
   const t = useT()
 
   return (
-    <div className="flex items-center rounded-full bg-white/15 p-0.5 text-sm font-bold">
+    <div className="glass-panel-soft flex items-center gap-1 rounded-full p-1 text-[10px] font-bold tracking-tight">
       <button
         type="button"
         onClick={() => setLang('kk')}
         className={[
-          'flex min-h-12 items-center justify-center rounded-full px-4 transition-colors',
-          lang === 'kk' ? 'bg-white text-[#0F2A5F]' : 'text-white/80',
+          'flex min-h-7 items-center justify-center rounded-full px-2.5 transition-colors',
+          lang === 'kk' ? 'bg-white/30 text-white shadow-sm' : 'text-white/60',
         ].join(' ')}
       >
         {t('lang_kk')}
@@ -21,8 +21,8 @@ export default function LangToggle() {
         type="button"
         onClick={() => setLang('ru')}
         className={[
-          'flex min-h-12 items-center justify-center rounded-full px-4 transition-colors',
-          lang === 'ru' ? 'bg-white text-[#0F2A5F]' : 'text-white/80',
+          'flex min-h-7 items-center justify-center rounded-full px-2.5 transition-colors',
+          lang === 'ru' ? 'bg-white/30 text-white shadow-sm' : 'text-white/60',
         ].join(' ')}
       >
         {t('lang_ru')}

@@ -1,19 +1,20 @@
 import { useT } from '../lib/i18n'
 import type { StrKey } from '../lib/i18n'
+import { MicIcon, PhoneIcon, ShieldIcon, UsersIcon } from './Icons'
 
 export type TabKey = 'check' | 'audio' | 'call' | 'family'
 
 interface TabDef {
   key: TabKey
-  icon: string
+  icon: typeof ShieldIcon
   labelKey: StrKey
 }
 
 const TABS: TabDef[] = [
-  { key: 'check', icon: '🛡️', labelKey: 'tab_check' },
-  { key: 'audio', icon: '🎙️', labelKey: 'tab_audio' },
-  { key: 'call', icon: '📞', labelKey: 'tab_call' },
-  { key: 'family', icon: '👨‍👩‍👧', labelKey: 'tab_family' },
+  { key: 'check', icon: ShieldIcon, labelKey: 'tab_check' },
+  { key: 'audio', icon: MicIcon, labelKey: 'tab_audio' },
+  { key: 'call', icon: PhoneIcon, labelKey: 'tab_call' },
+  { key: 'family', icon: UsersIcon, labelKey: 'tab_family' },
 ]
 
 interface TabBarProps {
@@ -26,22 +27,23 @@ export default function TabBar({ tab, onChange, badge }: TabBarProps) {
   const t = useT()
 
   return (
-    <nav className="sticky bottom-0 z-10 flex shrink-0 items-stretch gap-1 border-t border-black/10 bg-white px-2 py-2">
+    <nav className="glass-dock sticky bottom-3 z-20 mx-5 mb-2 flex h-[76px] shrink-0 items-center justify-around gap-1 rounded-[2.25rem] px-3">
       {TABS.map((def) => {
         const active = def.key === tab
+        const Icon = def.icon
         return (
           <button
             key={def.key}
             type="button"
             onClick={() => onChange(def.key)}
             className={[
-              'relative flex min-h-[64px] flex-1 flex-col items-center justify-center gap-0.5 rounded-2xl text-sm font-medium transition-colors active:scale-[0.98]',
-              active ? 'bg-[#0F2A5F] text-white' : 'text-[#0F2A5F]/70',
+              'relative flex min-h-[58px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-bold transition-all active:scale-[0.96]',
+              active
+                ? 'bg-white/20 text-white shadow-[inset_4px_4px_10px_rgba(0,0,0,0.12),inset_-4px_-4px_10px_rgba(255,255,255,0.1)]'
+                : 'text-white/52',
             ].join(' ')}
           >
-            <span className="text-2xl leading-none" aria-hidden="true">
-              {def.icon}
-            </span>
+            <Icon className="h-5 w-5" />
             <span>{t(def.labelKey)}</span>
             {def.key === 'family' && badge !== undefined && badge > 0 && (
               // aria-hidden: without it the count glues onto the tab's
@@ -49,7 +51,7 @@ export default function TabBar({ tab, onChange, badge }: TabBarProps) {
               // breaking exact-name matching in tests.
               <span
                 aria-hidden="true"
-                className="absolute top-1 right-4 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#D7263D] px-1 text-xs font-bold text-white"
+                className="absolute top-0 right-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--qalqan-red)] px-1 text-xs font-bold text-white shadow-[0_0_16px_rgba(255,81,106,0.55)]"
               >
                 {badge}
               </span>

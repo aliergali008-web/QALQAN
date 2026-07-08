@@ -112,6 +112,10 @@ export const STR = {
   call_speaker_agent: { kk: 'Қалқан', ru: 'Қалқан' },
   call_status_listening: { kk: 'Тыңдалуда...', ru: 'Слушаем...' },
   call_status_agent_replying: { kk: 'Қалқан жауап беруде...', ru: 'Қалқан отвечает...' },
+  call_status_screening: {
+    kk: 'Қоңырау қауіпке тексерілуде',
+    ru: 'Проверяем звонок на угрозы',
+  },
   call_ptt_label: {
     kk: 'Сөйлеу үшін басып тұрыңыз',
     ru: 'Удерживайте, чтобы говорить',

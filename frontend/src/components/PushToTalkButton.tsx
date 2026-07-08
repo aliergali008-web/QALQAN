@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { useT } from '../lib/i18n'
+import { MicIcon } from './Icons'
 
 interface PushToTalkButtonProps {
   onPressStart: () => void
@@ -60,11 +61,12 @@ export default function PushToTalkButton({
       onPointerLeave={handleUp}
       data-testid="push-to-talk"
       className={[
-        'min-h-[72px] w-full touch-none rounded-2xl text-xl font-bold transition-transform select-none',
-        pressed ? 'scale-[0.97] bg-[#0F2A5F]/80 text-white' : 'bg-[#0F2A5F] text-white',
-        'disabled:cursor-not-allowed disabled:bg-[#0F2A5F]/30',
+        'liquid-button mx-auto flex min-h-[64px] w-[220px] touch-none items-center justify-center gap-3 rounded-full text-base font-extrabold transition-transform select-none',
+        pressed ? 'scale-[0.96] bg-white/24 text-white' : '',
+        'disabled:cursor-not-allowed',
       ].join(' ')}
     >
+      <MicIcon className="h-5 w-5" />
       {t('call_ptt_label')}
     </button>
   )

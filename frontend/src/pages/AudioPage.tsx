@@ -7,6 +7,7 @@ import BigButton from '../components/BigButton'
 import Spinner from '../components/Spinner'
 import ErrorBanner from '../components/ErrorBanner'
 import VerdictAlert from '../components/VerdictAlert'
+import { CheckCircleIcon, MicIcon } from '../components/Icons'
 
 export default function AudioPage() {
   const t = useT()
@@ -46,8 +47,15 @@ export default function AudioPage() {
   }
 
   return (
-    <div className="relative flex flex-1 flex-col px-5 py-6">
-      <h1 className="text-2xl font-extrabold text-[#0F2A5F]">{t('page_audio_title')}</h1>
+    <div className="relative flex flex-1 flex-col px-5 pt-5 pb-4">
+      <div className="text-center">
+        <h1 className="text-[28px] font-extrabold tracking-tight text-white text-shadow-soft">
+          {t('page_audio_title')}
+        </h1>
+        <p className="mt-2 px-4 text-sm font-medium leading-relaxed text-white/58 text-shadow-soft">
+          {t('audio_pick_button')}
+        </p>
+      </div>
 
       {error && (
         <div className="mt-4">
@@ -66,17 +74,28 @@ export default function AudioPage() {
       <button
         type="button"
         onClick={handlePickClick}
-        className="mt-5 flex min-h-[140px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#0F2A5F]/25 bg-white px-4 text-center active:scale-[0.99]"
+        className="glass-panel mt-5 flex min-h-[238px] flex-col items-center justify-center gap-4 rounded-[32px] px-5 text-center transition-transform active:scale-[0.99]"
       >
-        <span className="text-4xl" aria-hidden="true">
-          🎙️
+        <span className="glass-panel-soft flex h-24 w-24 items-center justify-center rounded-full text-white shadow-[0_0_36px_rgba(173,198,255,0.35)]">
+          <MicIcon className="h-11 w-11" />
         </span>
-        <span className="text-lg font-bold text-[#0F2A5F]">{t('audio_pick_button')}</span>
-        {file && <span className="text-base text-[#0F2A5F]/70">{file.name}</span>}
+        <span className="text-lg font-extrabold tracking-tight text-white text-shadow-soft">
+          {t('audio_pick_button')}
+        </span>
+        <span className="max-w-full truncate rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/60">
+          {file ? file.name : 'MP3 / WAV / M4A'}
+        </span>
       </button>
 
-      <div className="mt-5">
-        <BigButton onClick={handleCheck} disabled={loading || !file}>
+      <div className="mt-auto pt-5">
+        <BigButton
+          onClick={handleCheck}
+          disabled={loading || !file}
+          className="flex items-center justify-center gap-3"
+        >
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[var(--qalqan-green)]/50 bg-[var(--qalqan-green)]/15 text-[var(--qalqan-green)]">
+            <CheckCircleIcon className="h-4 w-4" />
+          </span>
           {t('audio_check_button')}
         </BigButton>
       </div>

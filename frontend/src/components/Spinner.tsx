@@ -1,3 +1,5 @@
+import { ShieldIcon } from './Icons'
+
 interface SpinnerProps {
   label?: string
 }
@@ -10,13 +12,12 @@ export default function Spinner({ label }: SpinnerProps) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-8">
       <span
-        className="text-5xl"
+        className="glass-panel-soft flex h-16 w-16 items-center justify-center rounded-full text-white/78"
         style={{ animation: 'shield-pulse 1.4s ease-in-out infinite' }}
-        aria-hidden="true"
       >
-        🛡️
+        <ShieldIcon className="h-8 w-8" />
       </span>
-      {label && <span className="text-base text-[#0F2A5F]/70">{label}</span>}
+      {label && <span className="text-base font-semibold text-white/62">{label}</span>}
     </div>
   )
 }

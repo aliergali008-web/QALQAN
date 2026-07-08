@@ -29,7 +29,7 @@ export default function CallTranscript({ messages }: CallTranscriptProps) {
     <div
       ref={scrollRef}
       data-testid="call-transcript"
-      className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 py-2"
+      className="hide-scrollbar flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 py-2"
     >
       {messages.map((message, index) => {
         const isAgent = message.speaker === 'agent'
@@ -38,13 +38,15 @@ export default function CallTranscript({ messages }: CallTranscriptProps) {
             key={index}
             className={['flex flex-col', isAgent ? 'items-end' : 'items-start'].join(' ')}
           >
-            <span className="mb-1 px-1 text-sm font-semibold text-[#0F2A5F]/50">
+            <span className="mb-1 px-1 text-xs font-bold text-white/42">
               {t(isAgent ? 'call_speaker_agent' : 'call_speaker_caller')}
             </span>
             <div
               className={[
-                'max-w-[85%] rounded-2xl px-4 py-3 text-lg leading-snug',
-                isAgent ? 'bg-[#0F2A5F] text-white' : 'bg-white text-[#0F2A5F] shadow-sm',
+                'max-w-[85%] rounded-2xl px-4 py-3 text-[15px] font-semibold leading-snug text-shadow-soft',
+                isAgent
+                  ? 'bg-white/20 text-white shadow-[0_0_20px_rgba(173,198,255,0.14)]'
+                  : 'glass-panel-soft text-white/82',
               ].join(' ')}
             >
               {message.text}
