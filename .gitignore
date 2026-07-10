@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+backend/qalqan.db
+e2e/test-results/
+e2e/playwright-report/
+.venv/
+
+.vercel
