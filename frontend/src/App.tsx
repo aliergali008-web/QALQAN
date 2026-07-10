@@ -77,7 +77,7 @@ function AppShell() {
               </div>
             </header>
 
-            <main className="relative z-10 flex min-h-0 flex-1 flex-col">
+            <main key={tab} className="app-tab-surface relative z-10 flex min-h-0 flex-1 flex-col">
               {tab === 'check' && <CheckPage />}
               {tab === 'audio' && <AudioPage />}
               {tab === 'call' && <CallPage />}
