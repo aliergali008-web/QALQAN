@@ -42,18 +42,16 @@ export default function CheckPage() {
 
   return (
     <div className="scan-screen relative flex flex-1 flex-col px-5 pt-5 pb-4">
-      <div className="scan-geometry" aria-hidden="true">
-        <span className="scan-geometry-ring scan-geometry-ring-large" />
-        <span className="scan-geometry-ring scan-geometry-ring-small" />
-        <span className="scan-geometry-line scan-geometry-line-one" />
-        <span className="scan-geometry-line scan-geometry-line-two" />
-      </div>
       <div className="scan-hero-copy text-center">
         <h1 className="scan-hero-title">
           {t('page_check_title')}
         </h1>
-        <p className="scan-hero-subtitle">
-          {t('app_tagline')}
+        <p className="scan-hero-subtitle" aria-label={t('app_tagline')}>
+          <span
+            className="scan-hero-subtitle-copy"
+            data-copy={t('app_tagline')}
+            aria-hidden="true"
+          />
         </p>
       </div>
 

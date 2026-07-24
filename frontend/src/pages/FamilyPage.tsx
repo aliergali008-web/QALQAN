@@ -1080,7 +1080,10 @@ export default function FamilyPage() {
               <MemberAvatar member={selectedMember} name={memberNameById.get(selectedMember.id) ?? selectedMember.name_ru} />
               <div className="min-w-0">
                 <p>Selected profile</p>
-                <h2>{memberNameById.get(selectedMember.id) ?? selectedMember.name_ru}</h2>
+                <h2>
+                  {memberNameById.get(selectedMember.id) ?? selectedMember.name_ru}
+                  <span className="sr-only"> · {selectedMember.relationship}</span>
+                </h2>
                 <span>{selectedMember.relationship} · {selectedMember.location}</span>
               </div>
             </div>

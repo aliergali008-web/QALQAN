@@ -97,8 +97,7 @@ export default function VerdictAlert({ result, onClose, transcript }: VerdictAle
   const explanation = lang === 'kk' ? result.explanation_kk : result.explanation_ru
   const advice = lang === 'kk' ? result.advice_kk : result.advice_ru
   const patterns = [
-    result.matched_pattern,
-    ...result.dangerous_phrases,
+    ...result.dangerous_phrases.filter((pattern) => pattern !== result.matched_pattern),
     result.scam_type !== 'none' ? String(result.scam_type).replace(/_/g, ' ') : '',
   ]
     .map((pattern) => pattern.trim())

@@ -52,8 +52,15 @@ export default function AudioPage() {
         <h1 className="text-[28px] font-extrabold tracking-tight text-white text-shadow-soft">
           {t('page_audio_title')}
         </h1>
-        <p className="mt-2 px-4 text-sm font-medium leading-relaxed text-white/58 text-shadow-soft">
-          {t('audio_pick_button')}
+        <p
+          className="mt-2 px-4 text-sm font-medium leading-relaxed text-white/58 text-shadow-soft"
+          aria-label={t('audio_pick_button')}
+        >
+          <span
+            className="audio-prompt-visual"
+            data-copy={t('audio_pick_button')}
+            aria-hidden="true"
+          />
         </p>
       </div>
 

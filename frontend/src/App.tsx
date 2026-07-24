@@ -17,7 +17,13 @@ import OnboardingScreen, { PhoneStatusBar, ProgressIndicator } from './component
 
 function AppShell() {
   const [tab, setTab] = useState<TabKey>('check')
-  const [showOnboarding, setShowOnboarding] = useState(true)
+  const [showOnboarding, setShowOnboarding] = useState(() => {
+    try {
+      return localStorage.getItem('qalqan_onboarded') !== '1' && localStorage.getItem('qalqan_demo') !== '1'
+    } catch {
+      return true
+    }
+  })
   const [showVoiceSettings, setShowVoiceSettings] = useState(false)
   const [showCommandCenter, setShowCommandCenter] = useState(false)
   const t = useT()
@@ -29,6 +35,11 @@ function AppShell() {
   }
 
   const handleOnboardingContinue = () => {
+    try {
+      localStorage.setItem('qalqan_onboarded', '1')
+    } catch {
+      // Storage can be unavailable in hardened/private browser contexts.
+    }
     setTab('check')
     setShowOnboarding(false)
   }
@@ -77,7 +88,7 @@ function AppShell() {
               </div>
             </header>
 
-            <main key={tab} className="app-tab-surface relative z-10 flex min-h-0 flex-1 flex-col">
+            <main key={tab} className="relative z-10 flex min-h-0 flex-1 flex-col">
               {tab === 'check' && <CheckPage />}
               {tab === 'audio' && <AudioPage />}
               {tab === 'call' && <CallPage />}
